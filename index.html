@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist de Vocabulário Coreano — 사회통합프로그램</title>
+  <meta name="description" content="Checklist interativa com 374 palavras de vocabulário coreano da avaliação intermediária (사회통합프로그램 중간평가) para marcar as palavras que você já conhece.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b7a62'/%3E%3Cpath d='M18 33.5L28 43.5L47 22.5' fill='none' stroke='%23ffffff' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <span class="brand-kicker" lang="ko">사회통합프로그램 · 중간평가</span>
+          <h1 class="site-title">Checklist de Vocabulário Coreano</h1>
+          <p class="site-subtitle">Marque as palavras que você já domina. Seu progresso fica salvo automaticamente neste navegador.</p>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="backup-btn" class="icon-btn" aria-haspopup="dialog" aria-controls="backup-modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Progresso</span>
+          </button>
+
+          <button type="button" id="theme-btn" class="icon-btn icon-btn--square" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+            <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/><path d="M12 20v2"/>
+              <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+              <path d="M2 12h2"/><path d="M20 12h2"/>
+              <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+            <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <section class="progress-panel" aria-label="Progresso geral">
+        <div class="progress-row">
+          <span class="progress-label">Seu progresso geral</span>
+          <div class="progress-stats">
+            <span><strong id="known-count">0</strong> de <span id="total-count">0</span> palavras conhecidas</span>
+            <span class="progress-pct" id="progress-pct">0%</span>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" id="progress-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Porcentagem de palavras conhecidas">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <div class="controls-sticky">
+    <div class="container">
+      <div class="controls-grid">
+        <div class="search-wrap">
+          <label for="search-input" class="sr-only">Buscar em coreano ou português</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Buscar em coreano ou português..."
+            autocomplete="off"
+          >
+          <button type="button" id="search-clear" class="search-clear" aria-label="Limpar busca" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filtrar palavras">
+          <button type="button" id="filter-all" class="filter-btn" data-filter="all" aria-pressed="true">
+            Todas <span class="filter-count" id="count-all">0</span>
+          </button>
+          <button type="button" id="filter-unknown" class="filter-btn" data-filter="unknown" aria-pressed="false">
+            Falta aprender <span class="filter-count" id="count-unknown">0</span>
+          </button>
+          <button type="button" id="filter-known" class="filter-btn" data-filter="known" aria-pressed="false">
+            Já conheço <span class="filter-count" id="count-known">0</span>
+          </button>
+        </div>
+
+        <button type="button" id="study-mode-btn" class="study-toggle" aria-pressed="false" title="Ocultar traduções para testar sua memória">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span id="study-mode-label">Ocultar traduções</span>
+        </button>
+      </div>
+
+      <nav class="section-nav" id="section-nav" aria-label="Ir para seção"></nav>
+    </div>
+  </div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="results-banner" id="results-banner" hidden>
+        <span id="results-text"></span>
+        <button type="button" id="clear-filters-btn" class="text-link-btn">Limpar filtros</button>
+      </div>
+
+      <div class="sections-list" id="sections-list"></div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <h2 id="empty-title">Nenhuma palavra encontrada</h2>
+        <p id="empty-desc">Tente limpar a busca ou escolher outro filtro.</p>
+        <button type="button" id="empty-reset-btn" class="primary-btn">Mostrar todas as palavras</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Checklist estática hospedada no GitHub Pages · Dados salvos localmente no seu navegador.</p>
+    </div>
+  </footer>
+
+  <!-- Modal: Backup / Restaurar / Resetar -->
+  <div class="modal-backdrop" id="backup-modal" role="dialog" aria-modal="true" aria-labelledby="backup-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="backup-modal-title">Gerenciar progresso</h2>
+        <button type="button" id="modal-close-btn" class="icon-btn icon-btn--square" aria-label="Fechar janela">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-desc">
+        Como o GitHub Pages é uma página estática, suas marcações ficam salvas no navegador deste aparelho.
+        Você pode exportar um arquivo de backup para transferir seu progresso para o celular ou outro computador.
+      </p>
+      <div class="modal-actions-stack">
+        <button type="button" id="export-btn" class="primary-btn">Exportar progresso (.json)</button>
+        <button type="button" id="import-btn" class="secondary-btn">Importar progresso (.json)</button>
+        <input type="file" id="import-file-input" accept="application/json,.json" hidden>
+        <hr class="modal-divider">
+        <button type="button" id="reset-progress-btn" class="danger-btn">Zerar todas as marcações</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vocab-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
