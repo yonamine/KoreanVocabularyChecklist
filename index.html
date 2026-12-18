@@ -18,17 +18,28 @@
         <div>
           <span class="brand-kicker" lang="ko">사회통합프로그램 · 중간평가</span>
           <h1 class="site-title">Checklist de Vocabulário Coreano</h1>
-          <p class="site-subtitle">Marque as palavras que você já domina. Seu progresso fica salvo automaticamente neste navegador.</p>
+          <p class="site-subtitle">Marque as palavras que você já domina. Salvo automaticamente no navegador e sincronizável via GitHub Gist.</p>
         </div>
 
         <div class="header-actions">
+          <button type="button" id="sync-btn" class="icon-btn sync-btn" aria-haspopup="dialog" aria-controls="sync-modal" title="Sincronizar progresso entre dispositivos via GitHub Gist">
+            <span class="sync-dot" id="sync-dot" data-status="disconnected" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+              <path d="M16 16h5v5"/>
+            </svg>
+            <span id="sync-btn-label">Sincronizar</span>
+          </button>
+
           <button type="button" id="backup-btn" class="icon-btn" aria-haspopup="dialog" aria-controls="backup-modal">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            <span>Progresso</span>
+            <span>Backup</span>
           </button>
 
           <button type="button" id="theme-btn" class="icon-btn icon-btn--square" aria-label="Alternar tema claro e escuro" title="Alternar tema">
@@ -129,15 +140,122 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>Checklist estática hospedada no GitHub Pages · Dados salvos localmente no seu navegador.</p>
+      <p>Hospedado no GitHub Pages · Progresso salvo localmente e sincronizável com GitHub Gist secreto.</p>
     </div>
   </footer>
+
+  <!-- Modal: Sincronizar com GitHub Gist -->
+  <div class="modal-backdrop" id="sync-modal" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title" hidden>
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header">
+        <h2 class="modal-title" id="sync-modal-title">Sincronizar via GitHub Gist</h2>
+        <button type="button" id="sync-modal-close-btn" class="icon-btn icon-btn--square" aria-label="Fechar janela de sincronização">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sync-alert" id="sync-alert" role="alert" hidden></div>
+
+      <!-- View: Desconectado -->
+      <form id="sync-setup-view" class="sync-form" novalidate>
+        <p class="modal-desc">
+          Salve suas palavras marcadas em um <strong>Gist secreto</strong> na sua conta do GitHub para sincronizar automaticamente entre celular e computador.
+        </p>
+
+        <ol class="sync-steps">
+          <li>
+            Gere um token com permissão <strong>apenas</strong> de <code>gist</code>:
+            <a
+              href="https://github.com/settings/tokens/new?scopes=gist&description=KoreanVocabularyChecklist"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-link"
+            >Criar token no GitHub ↗</a>
+          </li>
+          <li>
+            Cole o token abaixo. Na primeira vez um Gist secreto é criado; em outros dispositivos, ele é encontrado automaticamente.
+          </li>
+        </ol>
+
+        <div class="form-field">
+          <label for="sync-token-input" class="form-label">GitHub Personal Access Token</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="sync-token-input"
+              class="form-input"
+              placeholder="ghp_... ou github_pat_..."
+              autocomplete="off"
+              spellcheck="false"
+              required
+            >
+            <button type="button" id="toggle-token-visibility" class="password-toggle" aria-label="Mostrar ou ocultar token" title="Mostrar/ocultar token">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <details class="advanced-details">
+          <summary>Opções avançadas (opcional)</summary>
+          <div class="form-field">
+            <label for="sync-gist-id-input" class="form-label">ID de um Gist existente</label>
+            <input
+              type="text"
+              id="sync-gist-id-input"
+              class="form-input"
+              placeholder="Deixe vazio para detectar ou criar automaticamente"
+              autocomplete="off"
+              spellcheck="false"
+            >
+          </div>
+        </details>
+
+        <p class="privacy-note">
+          Seu token fica salvo apenas no navegador deste aparelho (<code>localStorage</code>) e é enviado exclusivamente para <code>api.github.com</code>.
+        </p>
+
+        <div class="modal-actions-stack">
+          <button type="submit" id="sync-connect-btn" class="primary-btn">Conectar e sincronizar</button>
+        </div>
+      </form>
+
+      <!-- View: Conectado -->
+      <div id="sync-connected-view" hidden>
+        <div class="sync-status-card">
+          <div class="sync-status-row">
+            <span class="sync-status-badge" id="sync-connected-badge">Conectado</span>
+            <span class="sync-status-time" id="sync-last-time">Ainda não sincronizado</span>
+          </div>
+          <p class="sync-status-detail">
+            Gist secreto:
+            <a href="#" id="sync-gist-link" target="_blank" rel="noopener noreferrer" class="inline-link mono-link">—</a>
+          </p>
+        </div>
+
+        <p class="modal-desc sync-device-tip">
+          Suas alterações são enviadas automaticamente alguns segundos após marcar ou desmarcar palavras. Para usar no celular ou em outro navegador, basta colar o <strong>mesmo token</strong> lá.
+        </p>
+
+        <div class="modal-actions-stack">
+          <button type="button" id="sync-now-btn" class="primary-btn">Sincronizar agora</button>
+          <hr class="modal-divider">
+          <button type="button" id="sync-disconnect-btn" class="danger-btn">Desconectar deste navegador</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal: Backup / Restaurar / Resetar -->
   <div class="modal-backdrop" id="backup-modal" role="dialog" aria-modal="true" aria-labelledby="backup-modal-title" hidden>
     <div class="modal-card">
       <div class="modal-header">
-        <h2 class="modal-title" id="backup-modal-title">Gerenciar progresso</h2>
+        <h2 class="modal-title" id="backup-modal-title">Backup local (arquivo)</h2>
         <button type="button" id="modal-close-btn" class="icon-btn icon-btn--square" aria-label="Fechar janela">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"/>
@@ -146,8 +264,7 @@
         </button>
       </div>
       <p class="modal-desc">
-        Como o GitHub Pages é uma página estática, suas marcações ficam salvas no navegador deste aparelho.
-        Você pode exportar um arquivo de backup para transferir seu progresso para o celular ou outro computador.
+        Você também pode salvar uma cópia manual do seu progresso em arquivo <code>.json</code> ou zerar suas marcações.
       </p>
       <div class="modal-actions-stack">
         <button type="button" id="export-btn" class="primary-btn">Exportar progresso (.json)</button>
